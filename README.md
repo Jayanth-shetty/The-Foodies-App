@@ -3,6 +3,8 @@
 **The Foodies App** is a full-stack web application built with **Next.js** and **SQLite3**, designed to simplify recipe sharing and food exploration.  
 It offers users a smooth experience to browse, add, edit, and manage recipes while demonstrating modern full-stack concepts like routing, API integration, server actions, image storage, and dynamic metadata management.
 
+#hosted link: https://the-foodies-app-fuo4.vercel.app/
+
 ---
 
 ## 🎯 Project Overview
