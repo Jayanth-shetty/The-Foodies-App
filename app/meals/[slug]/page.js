@@ -4,7 +4,7 @@ import { getMeal } from "@/lib/meals";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({params}){
-  const { slug } = await params;
+  const { slug } = params;
   const meal=await getMeal(slug)
   if(!meal){
         notFound();
