@@ -3,30 +3,30 @@ import classes from "./page.module.css";
 import { getMeal } from "@/lib/meals";
 import { notFound } from "next/navigation";
 
-export async function generateMetadata({params}){
-  const { slug } = params;
-  const meal=await getMeal(slug)
-  if(!meal){
-        notFound();
-    }
-  return{
-    title:meal.title,
-    description:meal.summary
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const meal = await getMeal(slug);
+  if (!meal) {
+    notFound();
   }
+  return {
+    title: meal.title,
+    description: meal.summary,
+  };
 }
 
-export default async function MealDetailsPage({params}) {
+export default async function MealDetailsPage({ params }) {
   const { slug } = await params;
-    const meal=await getMeal(slug);
-    if(!meal){
-        notFound();
-    }
-    meal.instructions=meal.instructions.replace(/\n/g,'<br/>')
+  const meal = await getMeal(slug);
+  if (!meal) {
+    notFound();
+  }
+  meal.instructions = meal.instructions.replace(/\n/g, "<br/>");
   return (
     <>
       <header className={classes.header}>
         <div className={classes.image}>
-          <Image src={meal.image} alt={meal.title} fill sizes="100%"/>
+          <Image src={meal.image} alt={meal.title} fill sizes="100%" />
         </div>
         <div className={classes.headerText}>
           <h1>{meal.title}</h1>
@@ -39,7 +39,7 @@ export default async function MealDetailsPage({params}) {
       <main>
         <p
           className={classes.instructions}
-          dangerouslySetInnerHTML={{ __html: meal.instructions, }}
+          dangerouslySetInnerHTML={{ __html: meal.instructions }}
         ></p>
       </main>
     </>
